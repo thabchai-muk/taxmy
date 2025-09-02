@@ -10,6 +10,13 @@
         body {
             font-family: 'Sarabun', sans-serif;
         }
+        details > summary {
+            cursor: pointer;
+        }
+        input:read-only {
+            background-color: #e9ecef;
+            cursor: not-allowed;
+        }
     </style>
 </head>
 <body class="bg-gradient-to-br from-blue-50 to-teal-50 min-h-screen flex items-center justify-center p-4">
@@ -23,78 +30,131 @@
             <div class="grid md:grid-cols-3 gap-8">
                 <!-- Main Inputs Column -->
                 <div class="md:col-span-2 space-y-6">
-                    <!-- Income and Withholding Tax -->
+
+                    <!-- Income Section -->
                     <div>
-                        <h2 class="text-xl font-bold text-gray-800 mb-3 border-b-2 border-pink-200 pb-2">1. เงินได้ และ ภาษีหัก ณ ที่จ่าย</h2>
-                        <div class="grid sm:grid-cols-2 gap-6">
+                        <h2 class="text-xl font-bold text-gray-800 mb-4 border-b-2 border-pink-200 pb-2">1. เงินได้พึงประเมิน (มาตรา 40)</h2>
+                        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
                             <div>
-                                <label for="annualIncome" class="block text-gray-700 text-sm font-bold mb-2">เงินได้พึงประเมินต่อปี</label>
-                                <input type="number" id="annualIncome" class="w-full px-4 py-2 bg-gray-50 border border-gray-300 rounded-lg text-gray-800 focus:outline-none focus:ring-2 focus:ring-pink-500 transition duration-200" placeholder="เช่น 750000" min="0">
+                                <label for="income_1" class="block text-gray-700 text-sm font-bold mb-1">40(1) เงินเดือน, ค่าจ้าง</label>
+                                <input type="number" id="income_1" class="income-source w-full px-3 py-2 bg-gray-50 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-pink-500" placeholder="0">
                             </div>
                             <div>
-                                <label for="withholdingTax" class="block text-gray-700 text-sm font-bold mb-2">ภาษีที่ถูกหัก ณ ที่จ่ายไว้แล้ว</label>
-                                <input type="number" id="withholdingTax" class="w-full px-4 py-2 bg-gray-50 border border-gray-300 rounded-lg text-gray-800 focus:outline-none focus:ring-2 focus:ring-pink-500 transition duration-200" placeholder="เช่น 15000" min="0">
+                                <label for="income_2" class="block text-gray-700 text-sm font-bold mb-1">40(2) รับทำงานให้</label>
+                                <input type="number" id="income_2" class="income-source w-full px-3 py-2 bg-gray-50 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-pink-500" placeholder="0">
                             </div>
+                            <div>
+                                <label for="income_3" class="block text-gray-700 text-sm font-bold mb-1">40(3) ค่าลิขสิทธิ์</label>
+                                <input type="number" id="income_3" class="income-source w-full px-3 py-2 bg-gray-50 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-pink-500" placeholder="0">
+                            </div>
+                             <div>
+                                <label for="income_4" class="block text-gray-700 text-sm font-bold mb-1">40(4) ดอกเบี้ย, ปันผล</label>
+                                <input type="number" id="income_4" class="income-source w-full px-3 py-2 bg-gray-50 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-pink-500" placeholder="0">
+                            </div>
+                            <div>
+                                <label for="income_5" class="block text-gray-700 text-sm font-bold mb-1">40(5) ค่าเช่า</label>
+                                <input type="number" id="income_5" class="income-source w-full px-3 py-2 bg-gray-50 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-pink-500" placeholder="0">
+                            </div>
+                            <div>
+                                <label for="income_6" class="block text-gray-700 text-sm font-bold mb-1">40(6) วิชาชีพอิสระ</label>
+                                <input type="number" id="income_6" class="income-source w-full px-3 py-2 bg-gray-50 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-pink-500" placeholder="0">
+                            </div>
+                            <div>
+                                <label for="income_7" class="block text-gray-700 text-sm font-bold mb-1">40(7) รับเหมา</label>
+                                <input type="number" id="income_7" class="income-source w-full px-3 py-2 bg-gray-50 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-pink-500" placeholder="0">
+                            </div>
+                            <div>
+                                <label for="income_8" class="block text-gray-700 text-sm font-bold mb-1">40(8) อื่นๆ</label>
+                                <input type="number" id="income_8" class="income-source w-full px-3 py-2 bg-gray-50 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-pink-500" placeholder="0">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Expenses Section -->
+                    <div>
+                        <h2 class="text-xl font-bold text-gray-800 mb-3 border-b-2 border-pink-200 pb-2">2. การหักค่าใช้จ่าย</h2>
+                         <div>
+                            <label for="autoTotalExpenses" class="block text-gray-700 text-sm font-bold mb-2">รวมค่าใช้จ่ายที่หักได้ (คำนวณอัตโนมัติแบบเหมา)</label>
+                            <input type="text" id="autoTotalExpenses" class="w-full px-4 py-2 bg-gray-200 border border-gray-300 rounded-lg text-gray-800 font-bold" placeholder="0.00" readonly>
+                        </div>
+                        <details class="mt-3 text-sm bg-gray-50 p-3 rounded-lg border">
+                            <summary class="font-semibold text-gray-600">หลักการหักค่าใช้จ่าย (แบบเหมา) ที่โปรแกรมใช้</summary>
+                            <ul class="list-disc list-inside mt-2 space-y-1 text-gray-700">
+                                <li><b>40(1), 40(2):</b> 50% แต่รวมกันไม่เกิน 100,000 บาท</li>
+                                <li><b>40(3) ค่าลิขสิทธิ์:</b> 50% แต่ไม่เกิน 100,000 บาท</li>
+                                <li><b>40(4) ดอกเบี้ย/ปันผล:</b> หักค่าใช้จ่ายไม่ได้</li>
+                                <li><b>40(5) ค่าเช่า:</b> 30%</li>
+                                <li><b>40(6) วิชาชีพอิสระ:</b> 30% (ยกเว้นการประกอบโรคศิลปะ 60%)</li>
+                                <li><b>40(7) รับเหมา:</b> 60%</li>
+                                <li><b>40(8) อื่นๆ:</b> 60% (อาจแตกต่างตามประเภทธุรกิจ)</li>
+                                <li class="font-bold mt-2">หมายเหตุ: โปรแกรมนี้คำนวณแบบเหมาจ่าย หากต้องการหักตามจริง กรุณากรอกยอดรวมในช่องค่าลดหย่อนอื่นๆ</li>
+                            </ul>
+                        </details>
+                    </div>
+
+                    <!-- Withholding Tax -->
+                    <div>
+                         <h2 class="text-xl font-bold text-gray-800 mb-3 border-b-2 border-pink-200 pb-2">3. ภาษีหัก ณ ที่จ่าย</h2>
+                        <div>
+                            <label for="withholdingTax" class="block text-gray-700 text-sm font-bold mb-2">ภาษีที่ถูกหัก ณ ที่จ่ายไว้ระหว่างปี</label>
+                            <input type="number" id="withholdingTax" class="w-full px-4 py-2 bg-gray-50 border border-gray-300 rounded-lg text-gray-800 focus:outline-none focus:ring-2 focus:ring-pink-500 transition duration-200" placeholder="เช่น 15000" min="0">
                         </div>
                     </div>
                     
                     <!-- Deductions -->
                     <div>
-                        <h2 class="text-xl font-bold text-gray-800 mb-3 border-b-2 border-pink-200 pb-2">2. ค่าลดหย่อน</h2>
+                        <h2 class="text-xl font-bold text-gray-800 mb-3 border-b-2 border-pink-200 pb-2">4. ค่าลดหย่อน</h2>
                         <div class="grid sm:grid-cols-2 gap-6">
                             <div class="space-y-4 p-4 rounded-lg border bg-blue-50 border-blue-200">
                                 <h3 class="font-semibold text-gray-800 text-base">ส่วนตัวและครอบครัว</h3>
                                 <div>
                                     <label for="deduct_personal" class="block text-gray-600 text-sm font-medium mb-1">ส่วนตัว</label>
-                                    <input type="number" id="deduct_personal" class="w-full px-4 py-2 bg-gray-200 border border-gray-300 rounded-lg text-gray-800 focus:outline-none focus:ring-2 focus:ring-pink-500 transition duration-200" value="60000" readonly>
+                                    <input type="number" id="deduct_personal" class="w-full px-4 py-2 bg-gray-200 border border-gray-300 rounded-lg text-gray-800" value="60000" readonly>
                                 </div>
                                 <div>
                                     <label for="deduct_spouse" class="block text-gray-600 text-sm font-medium mb-1">คู่สมรส (ไม่มีเงินได้)</label>
-                                    <input type="number" id="deduct_spouse" class="w-full px-4 py-2 bg-gray-50 border border-gray-300 rounded-lg text-gray-800 focus:outline-none focus:ring-2 focus:ring-pink-500 transition duration-200" placeholder="สูงสุด 60,000" min="0">
+                                    <input type="number" id="deduct_spouse" class="deduction-source w-full px-4 py-2 bg-gray-50 border border-gray-300 rounded-lg text-gray-800 focus:outline-none focus:ring-2 focus:ring-pink-500" placeholder="สูงสุด 60,000">
                                 </div>
                                 <div>
                                     <label for="deduct_child" class="block text-gray-600 text-sm font-medium mb-1">บุตร</label>
-                                    <input type="number" id="deduct_child" class="w-full px-4 py-2 bg-gray-50 border border-gray-300 rounded-lg text-gray-800 focus:outline-none focus:ring-2 focus:ring-pink-500 transition duration-200" placeholder="ตามเงื่อนไข" min="0">
+                                    <input type="number" id="deduct_child" class="deduction-source w-full px-4 py-2 bg-gray-50 border border-gray-300 rounded-lg text-gray-800 focus:outline-none focus:ring-2 focus:ring-pink-500" placeholder="ตามเงื่อนไข">
                                 </div>
                                  <div>
                                     <label for="deduct_parents" class="block text-gray-600 text-sm font-medium mb-1">อุปการะบิดามารดา</label>
-                                    <input type="number" id="deduct_parents" class="w-full px-4 py-2 bg-gray-50 border border-gray-300 rounded-lg text-gray-800 focus:outline-none focus:ring-2 focus:ring-pink-500 transition duration-200" placeholder="สูงสุด 60,000" min="0">
+                                    <input type="number" id="deduct_parents" class="deduction-source w-full px-4 py-2 bg-gray-50 border border-gray-300 rounded-lg text-gray-800 focus:outline-none focus:ring-2 focus:ring-pink-500" placeholder="สูงสุด 60,000">
                                 </div>
                             </div>
-
                             <div class="space-y-4 p-4 rounded-lg border bg-green-50 border-green-200">
                                 <h3 class="font-semibold text-gray-800 text-base">ประกันและการลงทุน</h3>
                                 <div>
                                     <label for="deduct_social_security" class="block text-gray-600 text-sm font-medium mb-1">ประกันสังคม</label>
-                                    <input type="number" id="deduct_social_security" class="w-full px-4 py-2 bg-gray-50 border border-gray-300 rounded-lg text-gray-800 focus:outline-none focus:ring-2 focus:ring-pink-500 transition duration-200" placeholder="สูงสุด 9,000" min="0">
+                                    <input type="number" id="deduct_social_security" class="deduction-source w-full px-4 py-2 bg-gray-50 border border-gray-300 rounded-lg text-gray-800 focus:outline-none focus:ring-2 focus:ring-pink-500" placeholder="สูงสุด 9,000">
                                 </div>
                                 <div>
                                     <label for="deduct_life_health_insurance" class="block text-gray-600 text-sm font-medium mb-1">ประกันชีวิต + ประกันสุขภาพ</label>
-                                    <input type="number" id="deduct_life_health_insurance" class="w-full px-4 py-2 bg-gray-50 border border-gray-300 rounded-lg text-gray-800 focus:outline-none focus:ring-2 focus:ring-pink-500 transition duration-200" placeholder="สูงสุด 100,000" min="0">
+                                    <input type="number" id="deduct_life_health_insurance" class="deduction-source w-full px-4 py-2 bg-gray-50 border border-gray-300 rounded-lg text-gray-800 focus:outline-none focus:ring-2 focus:ring-pink-500" placeholder="สูงสุด 100,000">
                                 </div>
                                 <div>
                                     <label for="deduct_pvd_ssf_rmf" class="block text-gray-600 text-sm font-medium mb-1">กองทุน (PVD, SSF, RMF, กบข.)</label>
-                                    <input type="number" id="deduct_pvd_ssf_rmf" class="w-full px-4 py-2 bg-gray-50 border border-gray-300 rounded-lg text-gray-800 focus:outline-none focus:ring-2 focus:ring-pink-500 transition duration-200" placeholder="สูงสุด 500,000" min="0">
+                                    <input type="number" id="deduct_pvd_ssf_rmf" class="deduction-source w-full px-4 py-2 bg-gray-50 border border-gray-300 rounded-lg text-gray-800 focus:outline-none focus:ring-2 focus:ring-pink-500" placeholder="สูงสุด 500,000">
                                 </div>
                                 <div>
                                     <label for="deduct_annuity" class="block text-gray-600 text-sm font-medium mb-1">ประกันบำนาญ</label>
-                                    <input type="number" id="deduct_annuity" class="w-full px-4 py-2 bg-gray-50 border border-gray-300 rounded-lg text-gray-800 focus:outline-none focus:ring-2 focus:ring-pink-500 transition duration-200" placeholder="สูงสุด 200,000" min="0">
+                                    <input type="number" id="deduct_annuity" class="deduction-source w-full px-4 py-2 bg-gray-50 border border-gray-300 rounded-lg text-gray-800 focus:outline-none focus:ring-2 focus:ring-pink-500" placeholder="สูงสุด 200,000">
                                 </div>
                             </div>
-                            
                             <div class="space-y-4 p-4 rounded-lg border bg-pink-50 border-pink-200">
                                 <h3 class="font-semibold text-gray-800 text-base">กระตุ้นเศรษฐกิจ</h3>
                                  <div>
                                     <label for="deduct_home_loan_interest" class="block text-gray-600 text-sm font-medium mb-1">ดอกเบี้ยเงินกู้ที่อยู่อาศัย</label>
-                                    <input type="number" id="deduct_home_loan_interest" class="w-full px-4 py-2 bg-gray-50 border border-gray-300 rounded-lg text-gray-800 focus:outline-none focus:ring-2 focus:ring-pink-500 transition duration-200" placeholder="สูงสุด 100,000" min="0">
+                                    <input type="number" id="deduct_home_loan_interest" class="deduction-source w-full px-4 py-2 bg-gray-50 border border-gray-300 rounded-lg text-gray-800 focus:outline-none focus:ring-2 focus:ring-pink-500" placeholder="สูงสุด 100,000">
                                 </div>
                             </div>
-
                              <div class="space-y-4 p-4 rounded-lg border bg-teal-50 border-teal-200">
                                 <h3 class="font-semibold text-gray-800 text-base">เงินบริจาค</h3>
                                 <div>
                                     <label for="deduct_donation" class="block text-gray-600 text-sm font-medium mb-1">เงินบริจาค (ทั่วไป, การศึกษา, ฯลฯ)</label>
-                                    <input type="number" id="deduct_donation" class="w-full px-4 py-2 bg-gray-50 border border-gray-300 rounded-lg text-gray-800 focus:outline-none focus:ring-2 focus:ring-pink-500 transition duration-200" placeholder="ตามสิทธิ์" min="0">
+                                    <input type="number" id="deduct_donation" class="deduction-source w-full px-4 py-2 bg-gray-50 border border-gray-300 rounded-lg text-gray-800 focus:outline-none focus:ring-2 focus:ring-pink-500" placeholder="ตามสิทธิ์">
                                 </div>
                             </div>
                         </div>
@@ -135,95 +195,67 @@
 
         <!-- Result Display -->
         <div id="result" class="bg-white p-6 rounded-xl shadow-lg mt-6 border border-gray-200 hidden">
-            <h2 class="text-xl font-bold text-gray-800 mb-4 text-center">สรุปผลการคำนวณภาษี</h2>
-            <div class="space-y-2">
-                 <div class="flex justify-between items-center py-3 border-b border-gray-200">
-                    <span class="text-gray-600">เงินได้พึงประเมิน</span>
-                    <span class="text-lg font-semibold text-gray-900" id="incomeResult"></span>
-                </div>
-                <div class="flex justify-between items-center py-3 border-b border-gray-200">
-                    <span class="text-gray-600">หัก ค่าใช้จ่าย (50% ไม่เกิน 100,000)</span>
-                    <span class="text-lg font-semibold text-gray-900" id="expensesResult"></span>
-                </div>
-                <div class="flex justify-between items-center py-3 border-b border-gray-200">
-                    <span class="text-gray-600">หัก ค่าลดหย่อนทั้งหมด</span>
-                    <span class="text-lg font-semibold text-gray-900" id="deductionsResult"></span>
-                </div>
-                <div class="flex justify-between items-center py-3 border-b border-gray-200 !border-pink-300 border-t-2 pt-4 mt-4">
-                    <span class="text-gray-600 font-bold">คงเหลือเงินได้สุทธิ</span>
-                    <span class="text-lg font-semibold text-pink-700" id="netIncomeResult"></span>
-                </div>
-            </div>
-             <div class="mt-8">
-                <h3 class="text-xl font-bold text-gray-800 mb-4 text-center">การคำนวณภาษีตามขั้นบันได</h3>
-                <div class="overflow-x-auto">
-                    <table class="min-w-full bg-white mt-4 border border-gray-200 rounded-lg">
-                        <thead>
-                            <tr>
-                                <th class="px-4 py-2 border-b text-left text-sm bg-gray-100 font-semibold text-gray-700">เงินได้สุทธิ</th>
-                                <th class="px-4 py-2 border-b text-left text-sm bg-gray-100 font-semibold text-gray-700">อัตราภาษี</th>
-                                <th class="px-4 py-2 border-b text-left text-sm bg-gray-100 font-semibold text-gray-700">ฐานภาษีในแต่ละขั้น</th>
-                                <th class="px-4 py-2 border-b text-left text-sm bg-gray-100 font-semibold text-gray-700">ภาษีที่คำนวณได้</th>
-                            </tr>
-                        </thead>
-                        <tbody id="taxBreakdown"></tbody>
-                    </table>
-                </div>
-            </div>
-            
-            <div class="text-center bg-green-50 p-6 rounded-lg mt-8">
-                <p class="text-lg text-gray-700">ภาษีที่ต้องชำระทั้งหมด (ตามคำนวณ)</p>
-                <p class="text-2xl font-bold text-green-600 mt-1" id="totalTaxResult"></p>
-            </div>
-
-            <!-- Final Payment Summary -->
-            <div class="mt-8 border-t-2 border-dashed pt-6">
-                <h3 class="text-xl font-bold text-gray-800 mb-4 text-center">สรุปยอดชำระ/ขอคืน</h3>
-                <div class="space-y-2 max-w-md mx-auto">
-                    <div class="flex justify-between items-center py-3 border-b border-gray-200">
-                        <span class="text-gray-600">ภาษีที่คำนวณได้</span>
-                        <span class="text-lg font-semibold text-gray-900" id="finalCalcTax"></span>
-                    </div>
-                    <div class="flex justify-between items-center py-3 border-b border-gray-200">
-                        <span class="text-gray-600">ภาษีหัก ณ ที่จ่าย (ชำระไว้แล้ว)</span>
-                        <span class="text-lg font-semibold text-gray-900" id="finalWithholdingTax"></span>
-                    </div>
-                    <div id="finalResultContainer" class="p-4 rounded-lg mt-4 font-bold flex justify-between items-center">
-                        <span class="text-lg" id="finalResultLabel"></span>
-                        <span class="text-2xl" id="finalResultValue"></span>
-                    </div>
-                </div>
-            </div>
+            <!-- Result content will be generated by JavaScript -->
         </div>
     </div>
 
     <script>
+        // Helper function to format numbers as currency
+        function formatCurrency(number, suffix = ' บาท') {
+            return new Intl.NumberFormat('th-TH', { style: 'decimal', minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(number) + suffix;
+        }
+
+        // Main calculation logic
         document.getElementById('calculateBtn').addEventListener('click', function() {
-            // 1. Get Inputs
-            const annualIncome = parseFloat(document.getElementById('annualIncome').value) || 0;
-            const withholdingTax = parseFloat(document.getElementById('withholdingTax').value) || 0;
-
-            // Get all deduction values
-            const deductionIds = [
-                'deduct_personal', 'deduct_spouse', 'deduct_child', 'deduct_parents',
-                'deduct_social_security', 'deduct_life_health_insurance', 'deduct_pvd_ssf_rmf',
-                'deduct_annuity', 'deduct_home_loan_interest', 'deduct_donation'
-            ];
-            const totalDeductions = deductionIds.reduce((sum, id) => {
-                return sum + (parseFloat(document.getElementById(id).value) || 0);
-            }, 0);
-
-            if (annualIncome <= 0) {
-                alert('กรุณากรอกเงินได้พึงประเมินต่อปีให้ถูกต้อง');
+            // 1. Get Incomes from each category
+            const income1 = parseFloat(document.getElementById('income_1').value) || 0;
+            const income2 = parseFloat(document.getElementById('income_2').value) || 0;
+            const income3 = parseFloat(document.getElementById('income_3').value) || 0;
+            const income4 = parseFloat(document.getElementById('income_4').value) || 0;
+            const income5 = parseFloat(document.getElementById('income_5').value) || 0;
+            const income6 = parseFloat(document.getElementById('income_6').value) || 0;
+            const income7 = parseFloat(document.getElementById('income_7').value) || 0;
+            const income8 = parseFloat(document.getElementById('income_8').value) || 0;
+            
+            const totalIncome = income1 + income2 + income3 + income4 + income5 + income6 + income7 + income8;
+            
+            if (totalIncome <= 0) {
+                // Using a more modern dialog instead of alert
+                const modal = document.createElement('div');
+                modal.innerHTML = `<div style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); display: flex; align-items: center; justify-content: center; z-index: 1000;"><div style="background: white; padding: 2rem; border-radius: 0.5rem; text-align: center;">กรุณากรอกเงินได้อย่างน้อย 1 ประเภท<br><button onclick="this.parentElement.parentElement.remove()" style="margin-top: 1rem; padding: 0.5rem 1rem; background: #ef4444; color: white; border-radius: 0.25rem;">ตกลง</button></div></div>`;
+                document.body.appendChild(modal);
                 return;
             }
 
-            // 2. Calculations
-            const expenses = Math.min(annualIncome * 0.5, 100000);
-            const incomeAfterExpenses = annualIncome - expenses;
+            // 2. AUTO-CALCULATE Standard Expenses
+            const expense1_2 = Math.min((income1 + income2) * 0.5, 100000);
+            const expense3 = Math.min(income3 * 0.5, 100000);
+            const expense4 = 0; // No deduction for 40(4)
+            const expense5 = income5 * 0.3;
+            const expense6 = income6 * 0.3; // Standard rate, not medical
+            const expense7 = income7 * 0.6;
+            const expense8 = income8 * 0.6;
+            
+            const totalExpenses = expense1_2 + expense3 + expense4 + expense5 + expense6 + expense7 + expense8;
+            document.getElementById('autoTotalExpenses').value = formatCurrency(totalExpenses, ''); // Display calculated expenses
+
+            // 3. Get Withholding Tax
+            const withholdingTax = parseFloat(document.getElementById('withholdingTax').value) || 0;
+
+            // 4. Get Other Deductions
+            const personalDeduction = parseFloat(document.getElementById('deduct_personal').value) || 0;
+            let otherDeductions = 0;
+            document.querySelectorAll('.deduction-source').forEach(input => {
+                otherDeductions += parseFloat(input.value) || 0;
+            });
+            const totalDeductions = personalDeduction + otherDeductions;
+
+
+            // 5. Core Calculations
+            const incomeAfterExpenses = totalIncome - totalExpenses;
             const netIncome = Math.max(0, incomeAfterExpenses - totalDeductions);
 
-            // 3. Tax Calculation
+            // 6. Tax Calculation on Tiers
             const taxTiers = [
                 { limit: 150000, rate: 0.00, label: '0 - 150,000' }, { limit: 300000, rate: 0.05, label: '150,001 - 300,000' },
                 { limit: 500000, rate: 0.10, label: '300,001 - 500,000' }, { limit: 750000, rate: 0.15, label: '500,001 - 750,000' },
@@ -233,8 +265,7 @@
             let totalTax = 0;
             let remainingIncome = netIncome;
             let previousLimit = 0;
-            const taxBreakdownBody = document.getElementById('taxBreakdown');
-            taxBreakdownBody.innerHTML = ''; 
+            let taxBreakdownHtml = '';
 
             taxTiers.forEach(tier => {
                 let taxableInTier = 0;
@@ -243,52 +274,39 @@
                 }
                 const taxInTier = taxableInTier * tier.rate;
                 totalTax += taxInTier;
-                taxBreakdownBody.innerHTML += `<tr class="text-gray-600"><td class="px-4 py-2 border-b text-left text-sm">${tier.label}</td><td class="px-4 py-2 border-b text-left text-sm text-center">${tier.rate * 100}%</td><td class="px-4 py-2 border-b text-left text-sm">${formatCurrency(taxableInTier)}</td><td class="px-4 py-2 border-b text-left text-sm">${formatCurrency(taxInTier)}</td></tr>`;
+                taxBreakdownHtml += `<tr class="text-gray-600"><td class="px-4 py-2 border-b text-left text-sm">${tier.label}</td><td class="px-4 py-2 border-b text-left text-sm text-center">${tier.rate * 100}%</td><td class="px-4 py-2 border-b text-left text-sm">${formatCurrency(taxableInTier)}</td><td class="px-4 py-2 border-b text-left text-sm">${formatCurrency(taxInTier)}</td></tr>`;
                 remainingIncome -= taxableInTier;
                 previousLimit = tier.limit;
             });
 
-            // 4. Display Results
-            document.getElementById('incomeResult').textContent = formatCurrency(annualIncome);
-            document.getElementById('expensesResult').textContent = `- ${formatCurrency(expenses)}`;
-            document.getElementById('deductionsResult').textContent = `- ${formatCurrency(totalDeductions)}`;
-            document.getElementById('netIncomeResult').textContent = formatCurrency(netIncome);
-            document.getElementById('totalTaxResult').textContent = formatCurrency(totalTax);
-
-            // 5. Final Payment/Refund Calculation and Display
+            // 7. Final Payment/Refund Calculation
             const finalAmount = totalTax - withholdingTax;
-            document.getElementById('finalCalcTax').textContent = formatCurrency(totalTax);
-            document.getElementById('finalWithholdingTax').textContent = `- ${formatCurrency(withholdingTax)}`;
-
-            const finalResultLabelEl = document.getElementById('finalResultLabel');
-            const finalResultValueEl = document.getElementById('finalResultValue');
-            const finalResultContainer = document.getElementById('finalResultContainer');
-
-            // Reset classes
-            finalResultContainer.className = 'p-4 rounded-lg mt-4 font-bold flex justify-between items-center';
-
+            let finalResultHtml = '';
             if (finalAmount > 0) {
-                finalResultLabelEl.textContent = 'ยอดที่ต้องชำระเพิ่ม';
-                finalResultValueEl.textContent = formatCurrency(finalAmount);
-                finalResultContainer.classList.add('bg-red-100', 'text-red-800', '!border-red-200');
+                finalResultHtml = `<div class="p-4 rounded-lg mt-4 font-bold flex justify-between items-center bg-red-100 text-red-800 border-red-200"><span class="text-lg">ยอดที่ต้องชำระเพิ่ม</span><span class="text-2xl">${formatCurrency(finalAmount)}</span></div>`;
             } else if (finalAmount < 0) {
-                finalResultLabelEl.textContent = 'ยอดที่ได้รับคืน';
-                finalResultValueEl.textContent = formatCurrency(Math.abs(finalAmount));
-                finalResultContainer.classList.add('bg-green-100', 'text-green-800', '!border-green-200');
+                finalResultHtml = `<div class="p-4 rounded-lg mt-4 font-bold flex justify-between items-center bg-green-100 text-green-800 border-green-200"><span class="text-lg">ยอดที่ได้รับคืน</span><span class="text-2xl">${formatCurrency(Math.abs(finalAmount))}</span></div>`;
             } else {
-                finalResultLabelEl.textContent = 'ชำระภาษีครบถ้วน';
-                finalResultValueEl.textContent = formatCurrency(0);
-                finalResultContainer.classList.add('bg-gray-100', 'text-gray-800', '!border-gray-200');
+                finalResultHtml = `<div class="p-4 rounded-lg mt-4 font-bold flex justify-between items-center bg-gray-100 text-gray-800 border-gray-200"><span class="text-lg">ชำระภาษีครบถ้วน</span><span class="text-2xl">${formatCurrency(0)}</span></div>`;
             }
 
+            // 8. Display Results
             const resultDiv = document.getElementById('result');
+            resultDiv.innerHTML = `
+                <h2 class="text-xl font-bold text-gray-800 mb-4 text-center">สรุปผลการคำนวณภาษี</h2>
+                <div class="space-y-2">
+                    <div class="flex justify-between items-center py-3 border-b border-gray-200"><span class="text-gray-600">เงินได้พึงประเมินทั้งหมด</span><span class="text-lg font-semibold text-gray-900">${formatCurrency(totalIncome)}</span></div>
+                    <div class="flex justify-between items-center py-3 border-b border-gray-200"><span class="text-gray-600">หัก ค่าใช้จ่าย (แบบเหมา)</span><span class="text-lg font-semibold text-gray-900">- ${formatCurrency(totalExpenses)}</span></div>
+                    <div class="flex justify-between items-center py-3 border-b border-gray-200"><span class="text-gray-600">หัก ค่าลดหย่อนทั้งหมด</span><span class="text-lg font-semibold text-gray-900">- ${formatCurrency(totalDeductions)}</span></div>
+                    <div class="flex justify-between items-center py-3 border-b border-gray-200 !border-pink-300 border-t-2 pt-4 mt-4"><span class="text-gray-600 font-bold">คงเหลือเงินได้สุทธิ</span><span class="text-lg font-semibold text-pink-700">${formatCurrency(netIncome)}</span></div>
+                </div>
+                <div class="mt-8"><h3 class="text-xl font-bold text-gray-800 mb-4 text-center">การคำนวณภาษีตามขั้นบันได</h3><div class="overflow-x-auto"><table class="min-w-full bg-white mt-4 border border-gray-200 rounded-lg"><thead><tr><th class="px-4 py-2 border-b text-left text-sm bg-gray-100 font-semibold text-gray-700">เงินได้สุทธิ</th><th class="px-4 py-2 border-b text-left text-sm bg-gray-100 font-semibold text-gray-700">อัตราภาษี</th><th class="px-4 py-2 border-b text-left text-sm bg-gray-100 font-semibold text-gray-700">ฐานภาษีในแต่ละขั้น</th><th class="px-4 py-2 border-b text-left text-sm bg-gray-100 font-semibold text-gray-700">ภาษีที่คำนวณได้</th></tr></thead><tbody>${taxBreakdownHtml}</tbody></table></div></div>
+                <div class="text-center bg-green-50 p-6 rounded-lg mt-8"><p class="text-lg text-gray-700">ภาษีที่ต้องชำระทั้งหมด (ตามคำนวณ)</p><p class="text-2xl font-bold text-green-600 mt-1">${formatCurrency(totalTax)}</p></div>
+                <div class="mt-8 border-t-2 border-dashed pt-6"><h3 class="text-xl font-bold text-gray-800 mb-4 text-center">สรุปยอดชำระ/ขอคืน</h3><div class="space-y-2 max-w-md mx-auto"><div class="flex justify-between items-center py-3 border-b border-gray-200"><span class="text-gray-600">ภาษีที่คำนวณได้</span><span class="text-lg font-semibold text-gray-900">${formatCurrency(totalTax)}</span></div><div class="flex justify-between items-center py-3 border-b border-gray-200"><span class="text-gray-600">ภาษีหัก ณ ที่จ่าย (ชำระไว้แล้ว)</span><span class="text-lg font-semibold text-gray-900">- ${formatCurrency(withholdingTax)}</span></div>${finalResultHtml}</div></div>
+            `;
             resultDiv.classList.remove('hidden');
             resultDiv.scrollIntoView({ behavior: 'smooth', block: 'start' });
         });
-        
-        function formatCurrency(number) {
-            return new Intl.NumberFormat('th-TH', { style: 'decimal', minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(number) + ' บาท';
-        }
     </script>
 </body>
 </html>
